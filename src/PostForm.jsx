@@ -23,6 +23,12 @@ function PostForm() {
 
       const data = await response.json();
       console.log("Post inviato:", data);
+      setFormData({
+        author: "",
+        title: "",
+        body: "",
+        public: false,
+      });
     } catch (error) {
       console.error("Errore:", error);
     }
@@ -71,7 +77,7 @@ function PostForm() {
                 setFormData({ ...formData, public: e.target.checked })
               }
             />
-            Pubblico
+            Pubblica
           </label>
         </div>
 
