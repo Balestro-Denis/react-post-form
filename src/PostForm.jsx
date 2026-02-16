@@ -6,11 +6,32 @@ function PostForm() {
     body: "",
     public: false,
   });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch(
+        "https://67c5b4f3351c081993fb1ab6.mockapi.io/api/posts",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        },
+      );
+
+      const data = await response.json();
+      console.log("Post inviato:", data);
+    } catch (error) {
+      console.error("Errore:", error);
+    }
+  };
   return (
     <div>
       <h1>Crea un nuovo Post</h1>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <div>
           <label>Author:</label>
           <input
